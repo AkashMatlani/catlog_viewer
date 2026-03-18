@@ -1,16 +1,131 @@
-# catlog_viewer
+# Catalog Viewer
 
-A new Flutter project.
+A Flutter app demonstrating a **catalog of items** with list, search, detail, favorites and local persistence.
+Built with **Bloc/Clean Architecture**, **custom fonts**, **theming** and **card-based UI**.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 1. Clone the repository
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+git clone https://github.com/AkashMatlani/catlog_viewer
+cd catlog_viewer
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 2. Install dependencies
+
+```bash
+flutter pub get
+```
+
+---
+
+## 3. Run the app
+
+```bash
+flutter run
+```
+
+> The app runs on **Android, iOS, or Web** without additional setup.
+
+---
+
+## 4. Features Implemented
+
+4.1 **List View**
+
+* Displays all catalog items in a **card-based layout**.
+* Shows `title`, `category`, `price`, `rating` and an icon image.
+
+4.2 **Search**
+
+* Case-insensitive search by `title`.
+* Rounded search bar integrated at the top.
+
+4.3 **Detail Page**
+
+* Tap an item to see full details.
+* Card-based banner with **opacity background**.
+* Favorite toggle button synced with Cubit.
+
+4.4 **Favorites**
+
+* Toggle favorite on **list or detail pages**.
+* Favorites persist across app restarts using **SharedPreferences**.
+
+
+4.5 **Theming & Fonts**
+
+* **Custom Poppins font** applied globally.
+* Material 3 theme with **centered AppBar titles**.
+
+
+4.6 **Unit Test**
+
+* Test for `CatalogCubit` toggleFavorite logic and state updates.
+
+---
+
+## 5. Design Choices / Trade-offs
+
+5.1 **Architecture**
+
+* Used **Clean Architecture + Bloc/Cubit** for separation of concerns.
+* `LocalDataSource` provides static JSON items.
+* `CatalogRepository` abstracts data fetching logic.
+
+5.2 **UI Design**
+
+* Chose **card-based layout** for modern look.
+* Rounded search bar and centered AppBar improve readability.
+
+5.3 **Persistence**
+
+* Favorites stored using **SharedPreferences** for simplicity.
+* Trade-off: For large datasets or real backend, would use Hive / SQLite instead.
+
+5.4 **Font & Theming**
+
+* Custom **Poppins font** improves visual hierarchy.
+* ThemeData applied globally for consistency across screens.
+
+5.5 **Navigation & Provider**
+
+* Used `BlocProvider.value` when navigating to **DetailPage** to reuse Cubit instance.
+* Trade-off: Using a new Cubit per page would break favorite sync, so single shared instance is preferred.
+
+---
+
+## 6. Folder Structure
+
+```text
+lib/
+ ├─ theme/app_theme.dart
+ │   
+ ├─ features/
+ │    └─ catalog/
+ │         ├─ data/
+ │         │    ├─ datasource/local_data_source.dart
+ │         │    └─ repository/catalog_repository_impl.dart
+ │         ├─ domain/
+ │         │    ├─ entities/item.dart
+ │         │    └─ usecases/get_items.dart
+ │         └─ presentation/
+ │              ├─ cubit/catalog_cubit.dart
+ │              ├─ pages/catalog_page.dart
+ │              ├─ pages/detail_page.dart
+ │              
+ └─ main.dart
+```
+
+---
+
+## 7. Packages Used
+
+* `flutter_bloc` — state management
+* `shared_preferences` — local persistence for favorites
+* `flutter_launcher_icons` — app logo customization
+
+---
