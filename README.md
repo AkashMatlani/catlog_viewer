@@ -129,3 +129,14 @@ lib/
 * `flutter_launcher_icons` — app logo customization
 
 ---
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/categories_list.jpeg" alt="Categories List" width="180" height="350"/>
+  <img src="assets/screenshots/category_detail.jpeg" alt="Category Detail" width="180" height="350"/>
+  <img src="assets/screenshots/category_like.jpeg" alt="Category Like" width="180" height="350"/>
+  <img src="assets/screenshots/category_like_detail_page.jpeg"  alt="Category Like Detail Page" width="180" height="350"/>
+</p>
+
+---
